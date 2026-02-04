@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine?</title>
+  <link rel="stylesheet" href="/friend/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="question-container container">
+    <!-- <img class="local-gif" src="./bear_ask.png" alt="Cute bear asking" /> -->
+    <video class="local-gif" src="assets/video/dil.mp4" autoplay loop muted></video>
+    <h2 class="question">Will you be my Valentine ❤️?</h2>
+    <div class="button-container">
+      <button class="yes-btn btn js-yes-btn">Yes</button>
+      <button class="no-btn btn js-no-btn">No</button>
+    </div>
+  </div>
+
+  <div class="result-container container" id="result">
+    <!-- You can replace this with a celebration gif if you have one -->
+    <img class="gif-result" src="assets/image/bears_hugging.png" alt="Celebration" />
+    <h2>I knew you would say yes! ❤️</h2>
+    <div class="heart-animation" style="margin: 20px auto; display: block; text-align: center; width: 100%;">
+      <!-- <video autoplay loop muted style="width: 300px; height: auto; border-radius: 15px;">
+        <source src="assets/video/vecteezy_glowing-heartbeat-animation-on-black-background-with-ekg_71718548.mp4" type="video/mp4">
+      </video> -->
+    </div>
+
+    <!-- Snapchat ID Display -->
+    <div class="snapchat-container" style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
+      <h3 style="color: #ff3366; font-family: 'Poppins', sans-serif;">Snapchat ID: <a
+          href="https://www.snapchat.com/add/alish_pateliya?share_id=ydhg-d-Fzds&locale=en-GB">alish_pateliya</a> 👻
+      </h3>
+    </div>
+
+  </div>
+
+  <script>
+    const yesBtn = document.querySelector('.js-yes-btn');
+    const noBtn = document.querySelector('.js-no-btn');
+    const questionContainer = document.querySelector('.question-container');
+    const resultContainer = document.getElementById('result');
+    const questionText = document.querySelector('.question');
+    const bearImg = document.querySelector('.local-gif');
+
+
+
+    let noCount = 0;
+    let yesFontSize = 18;
+    let yesPadding = 15;
+
+    function handleNoInteraction() {
+      noCount++;
+
+      // Move the "No" button randomly to make it hard to click
+      const noBtnRect = noBtn.getBoundingClientRect();
+
+      // Calculate max positions (stay within viewport mostly)
+      // Added extra padding (50px) to ensure it stays well within screen edges
+      const maxX = window.innerWidth - noBtnRect.width - 50;
+      const maxY = window.innerHeight - noBtnRect.height - 50;
+
+      const randomX = Math.max(20, Math.random() * maxX);
+      const randomY = Math.max(20, Math.random() * maxY);
+
+      noBtn.style.position = 'fixed'; // Use fixed to ensure it can jump anywhere
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+    }
+
+    noBtn.addEventListener('click', handleNoInteraction);
+    noBtn.addEventListener('mouseover', handleNoInteraction);
+
+    yesBtn.addEventListener('click', () => {
+      questionContainer.style.display = 'none';
+      resultContainer.style.display = 'block';
+
+      // Update image to the new happy celebration image
+      const resultImg = document.querySelector('.gif-result');
+      if (resultImg) {
+        resultImg.src = "assets/image/bears_hugging.png"; // New image path
+        resultImg.alt = "Bears hugging happily";
+      }
+
+      // Optional: confetti effect could be added here
+    });
+  </script>
+
+</body>
+
+</html>
